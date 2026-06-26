@@ -25,15 +25,11 @@ print("=" * 80)
 
 # ── 1. Cargar ticks ──────────────────────────────────────────────────────────
 print(f"\n[INFO] Cargando ticks: {DATA_FILE.name}")
-df = pd.read_csv(DATA_FILE, sep=";", decimal=",", low_memory=False,
-                 names=["timestamp", "precio", "volumen", "lado", "bid", "ask"],
-                 header=None)
-
-# Detectar si la primera fila es cabecera
-if df["timestamp"].iloc[0] == "timestamp":
-    df = df.iloc[1:].reset_index(drop=True)
-
-df["timestamp"] = pd.to_datetime(df["timestamp"])
+df = pd.read_csv(DATA_FILE, sep=";", decimal=",", low_memory=False)
+df.columns = [c.strip().lower() for c in df.columns]
+df.rename(columns={"precio": "precio", "volumen": "volumen", "lado": "lado",
+                   "bid": "bid", "ask": "ask"}, inplace=True)
+df["timestamp"] = pd.to_datetime(df["timestamp"], format="%Y-%m-%d %H:%M:%S.%f", errors="coerce")
 df["precio"]    = pd.to_numeric(df["precio"],  errors="coerce")
 df["volumen"]   = pd.to_numeric(df["volumen"], errors="coerce")
 df["bid"]       = pd.to_numeric(df["bid"],     errors="coerce")

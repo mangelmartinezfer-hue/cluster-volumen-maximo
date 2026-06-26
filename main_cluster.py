@@ -1,7 +1,10 @@
+# -*- coding: utf-8 -*-
 """
-Cluster Volumen Máximo — Pipeline principal
-Ejecuta: util_cluster → find_clusters → strat_cluster
+Cluster Volumen Maximo - Pipeline principal
+Ejecuta: util_cluster -> find_clusters -> strat_cluster
 """
+import os
+os.environ.setdefault("PYTHONIOENCODING", "utf-8")
 
 import subprocess
 import sys
@@ -19,12 +22,15 @@ print("CLUSTER VOLUMEN MÁXIMO — PIPELINE COMPLETO")
 print("=" * 80)
 
 for script, desc in STEPS:
-    print(f"\n{'─'*80}")
+    print(f"\n{'-'*80}")
     print(f"[PASO] {desc}")
-    print(f"{'─'*80}")
+    print(f"{'-'*80}")
+    env = os.environ.copy()
+    env["PYTHONIOENCODING"] = "utf-8"
     result = subprocess.run(
-        [sys.executable, str(CURRENT_DIR / script)],
+        [sys.executable, "-X", "utf8", str(CURRENT_DIR / script)],
         cwd=str(CURRENT_DIR),
+        env=env,
     )
     if result.returncode != 0:
         print(f"\n[ERROR] Falló {script} (código {result.returncode}). Abortando.")
